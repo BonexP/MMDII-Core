@@ -320,3 +320,77 @@ MMDII_GPU_STFT=0 CUDA_VISIBLE_DEVICES=0 \
 CPU STFT on a cuFFT/CUDA runtime error, while the neural model remains on the
 GPU. The selected value is recorded in suite `run-metadata.txt`. Set
 `MMDII_GPU_STFT=1` only when diagnosing the GPU STFT path.
+
+### Image-group robustness comparison
+
+This internal robustness experiment compares two force-signal models on the
+same fixed five-fold `image_group` split, with seeds 7, 17, and 27:
+
+| Model arm | Inputs |
+| --- | --- |
+| `extra_trees_stats18` | ExtraTrees on the three-channel whole-record `stats18` features |
+| `raw_dwt_convnext2d_lite_mean` | Raw force signals plus DWT/SWT representation, `convnext2d_lite`, mean MIL pooling |
+
+The six runs share Dataset v0.2.1, labels, image-group folds, and target codes.
+This asks whether representative force-only models retain predictive
+performance when every image group in a test fold is absent from training. It
+is internal group-disjoint validation, not evaluation on a newly collected
+batch, and it does not establish a causal effect of process settings.
+
+On the training host, check dependencies and run one fold for each model first.
+Keep smoke outputs outside the formal suite directory so the suite validator
+counts only the six planned runs:
+
+```bash
+RELEASE=/data/mmdii/releases/weld-independent-v0-2-1-r2
+PYTHON="$PWD/.venv/bin/python"
+
+"$PYTHON" scripts/check_training_environment.py \
+  --config configs/time_frequency_v0_3_1_pure_deep.toml \
+  --release-dir "$RELEASE"
+
+"$PYTHON" scripts/train_baseline.py \
+  --config configs/tree_interval_v0_3_3.toml \
+  --release-dir "$RELEASE" \
+  --output-dir outputs/image-group-smoke/extra-trees-stats18 \
+  --mode random_forest --aggregator mean \
+  --tree-learner extra_trees --tree-bootstrap false \
+  --tree-feature-set stats18 --seed 7 --fold 0 \
+  --fold-scheme image_group
+"$PYTHON" scripts/validate_tracked_outputs.py \
+  --root outputs/image-group-smoke/extra-trees-stats18 \
+  --allow-partial --allow-unmarked \
+  --expected-fold-count 1 --expected-fold-scheme image_group
+
+"$PYTHON" scripts/train_baseline.py \
+  --config configs/time_frequency_v0_3_1_pure_deep.toml \
+  --release-dir "$RELEASE" \
+  --output-dir outputs/image-group-smoke/raw-dwt-convnext2d-lite \
+  --mode window_mil --representation dwt_swt_db4 \
+  --encoder convnext2d_lite --fusion raw_plus_dwt \
+  --aggregator mean --seed 7 --fold 0 \
+  --fold-scheme image_group
+"$PYTHON" scripts/validate_tracked_outputs.py \
+  --root outputs/image-group-smoke/raw-dwt-convnext2d-lite \
+  --allow-partial --allow-unmarked \
+  --expected-fold-count 1 --expected-fold-scheme image_group
+```
+
+After both partial outputs validate, launch the resumable suite:
+
+```bash
+SEEDS="7 17 27" PYTHON="$PYTHON" CUDA_VISIBLE_DEVICES=0 \
+  bash scripts/run_image_group_robustness_suite.sh \
+  "$RELEASE" outputs/image-group-robustness-v0-3-4
+```
+
+The runner validates every run before writing `.complete`; rerunning the same
+command skips only completed runs whose release, model configuration, fold
+scheme, and OOF artifacts still validate. At completion it writes
+`run_metrics.csv`, `seed_summary.csv`, and `summary.json` in the suite
+directory. The report includes pooled OOF AP, fold-mean AP, per-class AP, and
+positive/negative counts per fold. A class-fold with no positive welds has
+undefined AP and remains null; it is omitted only from the corresponding
+defined-value mean, never replaced with zero. The three seeds share folds and
+are not independent dataset replications; pooled AP combines fold-specific
+models and should be read together with fold-mean AP.
