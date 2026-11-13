@@ -1,0 +1,931 @@
+{
+  "study": "internal image-group-held-out robustness comparison",
+  "release_directory": "/home/user/PROJECT/MMDII/data/dataset/mmdii-v0-2/releases/weld-independent-v0-2-1-r2",
+  "fold_scheme": "image_group",
+  "target_codes": [
+    "flash",
+    "blur",
+    "tunnel"
+  ],
+  "models": [
+    "extra_trees_stats18",
+    "raw_dwt_convnext2d_lite_mean"
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "run_count": 6,
+  "interpretation_limits": [
+    "This is internal group-disjoint validation, not external validation on a new acquisition batch.",
+    "Three seeds share the same image-group folds and are model-randomness repeats, not independent datasets.",
+    "Pooled OOF AP combines scores from fold-specific models; read it alongside fold-mean AP.",
+    "A class-fold with zero positives has undefined AP and is excluded from that class-fold mean, never filled with zero.",
+    "This comparison uses force-signal inputs and does not establish causal effects of process settings."
+  ],
+  "runs": [
+    {
+      "sample_count": 101,
+      "image_group_count": 24,
+      "fold_count": 5,
+      "positive_counts": {
+        "flash": 92,
+        "blur": 53,
+        "tunnel": 10
+      },
+      "negative_counts": {
+        "flash": 9,
+        "blur": 48,
+        "tunnel": 91
+      },
+      "pooled_per_code_ap": {
+        "flash": 0.966255427962194,
+        "blur": 0.8857280684431343,
+        "tunnel": 0.45293266499688206
+      },
+      "pooled_macro_ap": 0.76830538713407,
+      "fold_mean_per_code_ap": {
+        "flash": 0.9797601539274463,
+        "blur": 0.9037820782406344,
+        "tunnel": 0.6837602212602212
+      },
+      "defined_fold_count_per_code": {
+        "flash": 5,
+        "blur": 5,
+        "tunnel": 3
+      },
+      "fold_mean_macro_ap": 0.8877731034262683,
+      "folds": [
+        {
+          "fold": 0,
+          "sample_count": 19,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 10,
+            "tunnel": 4
+          },
+          "negative_counts": {
+            "flash": 2,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 0.7565237458619813,
+            "tunnel": 0.8875
+          },
+          "macro_ap": 0.8813412486206604,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 1,
+          "sample_count": 21,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 21,
+            "blur": 11,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 10,
+            "tunnel": 18
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 0.9659779614325068,
+            "tunnel": 1.0
+          },
+          "macro_ap": 0.9886593204775022,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 2,
+          "sample_count": 18,
+          "image_group_count": 4,
+          "positive_counts": {
+            "flash": 18,
+            "blur": 9,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 1.0,
+            "tunnel": 0.16378066378066378
+          },
+          "macro_ap": 0.7212602212602213,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 3,
+          "sample_count": 23,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 19,
+            "blur": 11,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 4,
+            "blur": 12,
+            "tunnel": 23
+          },
+          "per_code_ap": {
+            "flash": 0.9205886953338265,
+            "blur": 0.8552308802308802,
+            "tunnel": null
+          },
+          "macro_ap": 0.8879097877823534,
+          "defined_code_count": 2
+        },
+        {
+          "fold": 4,
+          "sample_count": 20,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 12,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 3,
+            "blur": 8,
+            "tunnel": 20
+          },
+          "per_code_ap": {
+            "flash": 0.9782120743034055,
+            "blur": 0.9411778036778036,
+            "tunnel": null
+          },
+          "macro_ap": 0.9596949389906045,
+          "defined_code_count": 2
+        }
+      ],
+      "run": "seed-7-extra_trees_stats18",
+      "model": "extra_trees_stats18",
+      "seed": 7
+    },
+    {
+      "sample_count": 101,
+      "image_group_count": 24,
+      "fold_count": 5,
+      "positive_counts": {
+        "flash": 92,
+        "blur": 53,
+        "tunnel": 10
+      },
+      "negative_counts": {
+        "flash": 9,
+        "blur": 48,
+        "tunnel": 91
+      },
+      "pooled_per_code_ap": {
+        "flash": 0.972721995983875,
+        "blur": 0.9058072308258822,
+        "tunnel": 0.47684030540525524
+      },
+      "pooled_macro_ap": 0.785123177405004,
+      "fold_mean_per_code_ap": {
+        "flash": 0.9865714174384677,
+        "blur": 0.9051337200628644,
+        "tunnel": 0.7409511784511785
+      },
+      "defined_fold_count_per_code": {
+        "flash": 5,
+        "blur": 5,
+        "tunnel": 3
+      },
+      "fold_mean_macro_ap": 0.9026979904363284,
+      "folds": [
+        {
+          "fold": 0,
+          "sample_count": 19,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 10,
+            "tunnel": 4
+          },
+          "negative_counts": {
+            "flash": 2,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 0.7753765597147951,
+            "tunnel": 0.8875
+          },
+          "macro_ap": 0.8876255199049318,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 1,
+          "sample_count": 21,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 21,
+            "blur": 11,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 10,
+            "tunnel": 18
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 0.9649678604224059,
+            "tunnel": 1.0
+          },
+          "macro_ap": 0.988322620140802,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 2,
+          "sample_count": 18,
+          "image_group_count": 4,
+          "positive_counts": {
+            "flash": 18,
+            "blur": 9,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 1.0,
+            "tunnel": 0.33535353535353535
+          },
+          "macro_ap": 0.7784511784511784,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 3,
+          "sample_count": 23,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 19,
+            "blur": 11,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 4,
+            "blur": 12,
+            "tunnel": 23
+          },
+          "per_code_ap": {
+            "flash": 0.9509685423006972,
+            "blur": 0.8450163398692812,
+            "tunnel": null
+          },
+          "macro_ap": 0.8979924410849891,
+          "defined_code_count": 2
+        },
+        {
+          "fold": 4,
+          "sample_count": 20,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 12,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 3,
+            "blur": 8,
+            "tunnel": 20
+          },
+          "per_code_ap": {
+            "flash": 0.9818885448916409,
+            "blur": 0.9403078403078402,
+            "tunnel": null
+          },
+          "macro_ap": 0.9610981925997406,
+          "defined_code_count": 2
+        }
+      ],
+      "run": "seed-17-extra_trees_stats18",
+      "model": "extra_trees_stats18",
+      "seed": 17
+    },
+    {
+      "sample_count": 101,
+      "image_group_count": 24,
+      "fold_count": 5,
+      "positive_counts": {
+        "flash": 92,
+        "blur": 53,
+        "tunnel": 10
+      },
+      "negative_counts": {
+        "flash": 9,
+        "blur": 48,
+        "tunnel": 91
+      },
+      "pooled_per_code_ap": {
+        "flash": 0.9752762315730049,
+        "blur": 0.8927999178003649,
+        "tunnel": 0.4979151498656143
+      },
+      "pooled_macro_ap": 0.7886637664129948,
+      "fold_mean_per_code_ap": {
+        "flash": 0.9912721915615978,
+        "blur": 0.9065530295115856,
+        "tunnel": 0.7548076923076922
+      },
+      "defined_fold_count_per_code": {
+        "flash": 5,
+        "blur": 5,
+        "tunnel": 3
+      },
+      "fold_mean_macro_ap": 0.9084838804481024,
+      "folds": [
+        {
+          "fold": 0,
+          "sample_count": 19,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 10,
+            "tunnel": 4
+          },
+          "negative_counts": {
+            "flash": 2,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 0.9999999999999999,
+            "blur": 0.7767401960784315,
+            "tunnel": 0.8875
+          },
+          "macro_ap": 0.888080065359477,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 1,
+          "sample_count": 21,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 21,
+            "blur": 11,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 10,
+            "tunnel": 18
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 0.9649678604224059,
+            "tunnel": 1.0
+          },
+          "macro_ap": 0.988322620140802,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 2,
+          "sample_count": 18,
+          "image_group_count": 4,
+          "positive_counts": {
+            "flash": 18,
+            "blur": 9,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 1.0,
+            "tunnel": 0.3769230769230769
+          },
+          "macro_ap": 0.7923076923076923,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 3,
+          "sample_count": 23,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 19,
+            "blur": 11,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 4,
+            "blur": 12,
+            "tunnel": 23
+          },
+          "per_code_ap": {
+            "flash": 0.9744724129163488,
+            "blur": 0.8507492507492508,
+            "tunnel": null
+          },
+          "macro_ap": 0.9126108318327998,
+          "defined_code_count": 2
+        },
+        {
+          "fold": 4,
+          "sample_count": 20,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 12,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 3,
+            "blur": 8,
+            "tunnel": 20
+          },
+          "per_code_ap": {
+            "flash": 0.981888544891641,
+            "blur": 0.9403078403078402,
+            "tunnel": null
+          },
+          "macro_ap": 0.9610981925997406,
+          "defined_code_count": 2
+        }
+      ],
+      "run": "seed-27-extra_trees_stats18",
+      "model": "extra_trees_stats18",
+      "seed": 27
+    },
+    {
+      "sample_count": 101,
+      "image_group_count": 24,
+      "fold_count": 5,
+      "positive_counts": {
+        "flash": 92,
+        "blur": 53,
+        "tunnel": 10
+      },
+      "negative_counts": {
+        "flash": 9,
+        "blur": 48,
+        "tunnel": 91
+      },
+      "pooled_per_code_ap": {
+        "flash": 0.9687053998280505,
+        "blur": 0.8415426252126903,
+        "tunnel": 0.3584191641183521
+      },
+      "pooled_macro_ap": 0.722889063053031,
+      "fold_mean_per_code_ap": {
+        "flash": 0.9679660793832403,
+        "blur": 0.8653046376802358,
+        "tunnel": 0.6994388327721661
+      },
+      "defined_fold_count_per_code": {
+        "flash": 5,
+        "blur": 5,
+        "tunnel": 3
+      },
+      "fold_mean_macro_ap": 0.872148726815422,
+      "folds": [
+        {
+          "fold": 0,
+          "sample_count": 19,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 10,
+            "tunnel": 4
+          },
+          "negative_counts": {
+            "flash": 2,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 0.9720452509812372,
+            "blur": 0.5960225885225885,
+            "tunnel": 1.0
+          },
+          "macro_ap": 0.8560226131679419,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 1,
+          "sample_count": 21,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 21,
+            "blur": 11,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 10,
+            "tunnel": 18
+          },
+          "per_code_ap": {
+            "flash": 1.0000000000000002,
+            "blur": 0.9631641086186542,
+            "tunnel": 0.8666666666666666
+          },
+          "macro_ap": 0.9432769250951071,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 2,
+          "sample_count": 18,
+          "image_group_count": 4,
+          "positive_counts": {
+            "flash": 18,
+            "blur": 9,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 1.0,
+            "tunnel": 0.2316498316498316
+          },
+          "macro_ap": 0.7438832772166105,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 3,
+          "sample_count": 23,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 19,
+            "blur": 11,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 4,
+            "blur": 12,
+            "tunnel": 23
+          },
+          "per_code_ap": {
+            "flash": 0.9022212078091064,
+            "blur": 0.792061765985211,
+            "tunnel": null
+          },
+          "macro_ap": 0.8471414868971587,
+          "defined_code_count": 2
+        },
+        {
+          "fold": 4,
+          "sample_count": 20,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 12,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 3,
+            "blur": 8,
+            "tunnel": 20
+          },
+          "per_code_ap": {
+            "flash": 0.9655639381258577,
+            "blur": 0.9752747252747253,
+            "tunnel": null
+          },
+          "macro_ap": 0.9704193317002915,
+          "defined_code_count": 2
+        }
+      ],
+      "run": "seed-7-raw_dwt_convnext2d_lite_mean",
+      "model": "raw_dwt_convnext2d_lite_mean",
+      "seed": 7
+    },
+    {
+      "sample_count": 101,
+      "image_group_count": 24,
+      "fold_count": 5,
+      "positive_counts": {
+        "flash": 92,
+        "blur": 53,
+        "tunnel": 10
+      },
+      "negative_counts": {
+        "flash": 9,
+        "blur": 48,
+        "tunnel": 91
+      },
+      "pooled_per_code_ap": {
+        "flash": 0.9285567228818058,
+        "blur": 0.8256611194322773,
+        "tunnel": 0.17826648064990963
+      },
+      "pooled_macro_ap": 0.6441614409879975,
+      "fold_mean_per_code_ap": {
+        "flash": 0.9344090263683185,
+        "blur": 0.8889371149910366,
+        "tunnel": 0.5401094276094276
+      },
+      "defined_fold_count_per_code": {
+        "flash": 5,
+        "blur": 5,
+        "tunnel": 3
+      },
+      "fold_mean_macro_ap": 0.8304617703747594,
+      "folds": [
+        {
+          "fold": 0,
+          "sample_count": 19,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 10,
+            "tunnel": 4
+          },
+          "negative_counts": {
+            "flash": 2,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 0.9856737793156478,
+            "blur": 0.8666666666666667,
+            "tunnel": 0.8041666666666667
+          },
+          "macro_ap": 0.8855023708829938,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 1,
+          "sample_count": 21,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 21,
+            "blur": 11,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 10,
+            "tunnel": 18
+          },
+          "per_code_ap": {
+            "flash": 1.0000000000000002,
+            "blur": 0.9406926406926408,
+            "tunnel": 0.6388888888888888
+          },
+          "macro_ap": 0.85986050986051,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 2,
+          "sample_count": 18,
+          "image_group_count": 4,
+          "positive_counts": {
+            "flash": 18,
+            "blur": 9,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 0.8839624881291547,
+            "tunnel": 0.17727272727272725
+          },
+          "macro_ap": 0.6870784051339607,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 3,
+          "sample_count": 23,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 19,
+            "blur": 11,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 4,
+            "blur": 12,
+            "tunnel": 23
+          },
+          "per_code_ap": {
+            "flash": 0.7576705176559233,
+            "blur": 0.8280971479500892,
+            "tunnel": null
+          },
+          "macro_ap": 0.7928838328030062,
+          "defined_code_count": 2
+        },
+        {
+          "fold": 4,
+          "sample_count": 20,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 12,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 3,
+            "blur": 8,
+            "tunnel": 20
+          },
+          "per_code_ap": {
+            "flash": 0.9287008348700209,
+            "blur": 0.9252666315166314,
+            "tunnel": null
+          },
+          "macro_ap": 0.9269837331933262,
+          "defined_code_count": 2
+        }
+      ],
+      "run": "seed-17-raw_dwt_convnext2d_lite_mean",
+      "model": "raw_dwt_convnext2d_lite_mean",
+      "seed": 17
+    },
+    {
+      "sample_count": 101,
+      "image_group_count": 24,
+      "fold_count": 5,
+      "positive_counts": {
+        "flash": 92,
+        "blur": 53,
+        "tunnel": 10
+      },
+      "negative_counts": {
+        "flash": 9,
+        "blur": 48,
+        "tunnel": 91
+      },
+      "pooled_per_code_ap": {
+        "flash": 0.9611947524338393,
+        "blur": 0.8157298036927165,
+        "tunnel": 0.25780406756050445
+      },
+      "pooled_macro_ap": 0.6782428745623535,
+      "fold_mean_per_code_ap": {
+        "flash": 0.972221302111002,
+        "blur": 0.8592784668813376,
+        "tunnel": 0.7120490620490619
+      },
+      "defined_fold_count_per_code": {
+        "flash": 5,
+        "blur": 5,
+        "tunnel": 3
+      },
+      "fold_mean_macro_ap": 0.874579921174508,
+      "folds": [
+        {
+          "fold": 0,
+          "sample_count": 19,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 10,
+            "tunnel": 4
+          },
+          "negative_counts": {
+            "flash": 2,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 0.9856737793156478,
+            "blur": 0.653904983904984,
+            "tunnel": 1.0
+          },
+          "macro_ap": 0.8798595877402106,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 1,
+          "sample_count": 21,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 21,
+            "blur": 11,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 10,
+            "tunnel": 18
+          },
+          "per_code_ap": {
+            "flash": 1.0000000000000002,
+            "blur": 0.8678145087235997,
+            "tunnel": 0.8666666666666666
+          },
+          "macro_ap": 0.9114937251300889,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 2,
+          "sample_count": 18,
+          "image_group_count": 4,
+          "positive_counts": {
+            "flash": 18,
+            "blur": 9,
+            "tunnel": 3
+          },
+          "negative_counts": {
+            "flash": 0,
+            "blur": 9,
+            "tunnel": 15
+          },
+          "per_code_ap": {
+            "flash": 1.0,
+            "blur": 1.0,
+            "tunnel": 0.26948051948051943
+          },
+          "macro_ap": 0.7564935064935066,
+          "defined_code_count": 3
+        },
+        {
+          "fold": 3,
+          "sample_count": 23,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 19,
+            "blur": 11,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 4,
+            "blur": 12,
+            "tunnel": 23
+          },
+          "per_code_ap": {
+            "flash": 0.9392119653199986,
+            "blur": 0.8200691121743753,
+            "tunnel": null
+          },
+          "macro_ap": 0.879640538747187,
+          "defined_code_count": 2
+        },
+        {
+          "fold": 4,
+          "sample_count": 20,
+          "image_group_count": 5,
+          "positive_counts": {
+            "flash": 17,
+            "blur": 12,
+            "tunnel": 0
+          },
+          "negative_counts": {
+            "flash": 3,
+            "blur": 8,
+            "tunnel": 20
+          },
+          "per_code_ap": {
+            "flash": 0.9362207659193638,
+            "blur": 0.9546037296037295,
+            "tunnel": null
+          },
+          "macro_ap": 0.9454122477615466,
+          "defined_code_count": 2
+        }
+      ],
+      "run": "seed-27-raw_dwt_convnext2d_lite_mean",
+      "model": "raw_dwt_convnext2d_lite_mean",
+      "seed": 27
+    }
+  ],
+  "seed_summary": [
+    {
+      "model": "extra_trees_stats18",
+      "seed_count": 3,
+      "seeds": "7,17,27",
+      "pooled_macro_ap_mean": 0.7806974436506896,
+      "pooled_macro_ap_sd": 0.010876867249543735,
+      "fold_mean_macro_ap_mean": 0.8996516581035663,
+      "fold_mean_macro_ap_sd": 0.010686167541418039
+    },
+    {
+      "model": "raw_dwt_convnext2d_lite_mean",
+      "seed_count": 3,
+      "seeds": "7,17,27",
+      "pooled_macro_ap_mean": 0.6817644595344607,
+      "pooled_macro_ap_sd": 0.03948177794300194,
+      "fold_mean_macro_ap_mean": 0.8590634727882298,
+      "fold_mean_macro_ap_sd": 0.02479961113030708
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "bootstrap": false,
+    "effective_bootstrap": false,
+    "feature_blocks": {
+      "duration": {
+        "definition": "time[-1] - time[0] in seconds; acquisition duration, not a process setting.",
+        "enabled": false,
+        "feature_count": 0
+      },
+      "interval3": {
+        "definition": "Three equal elapsed-time segments per record; per channel and segment, arithmetic mean and population standard deviation.",
+        "enabled": false,
+        "feature_count": 0
+      },
+      "process": {
+        "definition": "depth_start, depth_end-depth_start, rpm, welding_speed from samples.csv.",
+        "enabled": false,
+        "feature_count": 0
+      },
+      "whole_record": {
+        "enabled": true,
+        "feature_count": 18,
+        "feature_set": "stats18"
+      }
+    },
+    "feature_count": 18,
+    "feature_names": [
+      "af_mean",
+      "af_std",
+      "af_rms",
+      "af_minimum",
+      "af_maximum",
+      "af_peak_to_peak",
+      "sf_mean",
+      "sf_std",
+      "sf_rms",
+      "sf_minimum",
+      "sf_maximum",
+      "sf_peak_to_peak",
+      "axialf_mean",
+      "axialf_std",
+      "axialf_rms",
+      "axialf_minimum",
+      "axialf_maximum",
+      "axialf_peak_to_peak"
+    ],
+    "feature_set": "stats18",
+    "fold": 0,
+    "macro_brier": 0.1333009746588694,
+    "macro_f1": 0.7678062678062677,
+    "macro_pr_auc": 0.8813412486206603,
+    "macro_recall": 0.7999999999999999,
+    "model_family": "extra_trees",
+    "per_code": {
+      "blur": {
+        "brier": 0.24956491228070177,
+        "f1": 0.6923076923076923,
+        "pr_auc": 0.7565237458619812,
+        "recall": 0.9,
+        "valid_positive_count": 10
+      },
+      "flash": {
+        "brier": 0.07152514619883041,
+        "f1": 0.9444444444444444,
+        "pr_auc": 1.0,
+        "recall": 1.0,
+        "valid_positive_count": 17
+      },
+      "tunnel": {
+        "brier": 0.078812865497076,
+        "f1": 0.6666666666666666,
+        "pr_auc": 0.8875,
+        "recall": 0.5,
+        "valid_positive_count": 4
+      }
+    },
+    "threshold": 0.5,
+    "tree_learner": "extra_trees",
+    "valid_code_count": 3
+  }
+]
