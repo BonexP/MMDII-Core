@@ -97,6 +97,24 @@ class MultilabelEvaluationTests(unittest.TestCase):
         self.assertIsNone(report["per_code"]["pore"]["brier"])
         self.assertEqual(report["per_code"]["pore"]["valid_positive_count"], 0)
         self.assertEqual(report["valid_code_count"], 1)
+        self.assertAlmostEqual(report["per_code"]["pore"]["brier_all"], 0.29 / 3)
+        self.assertAlmostEqual(report["macro_brier"], 0.06 / 3)
+        self.assertAlmostEqual(report["macro_brier_all"], 0.35 / 6)
+
+    @unittest.skipUnless(importlib.util.find_spec("sklearn"), "scikit-learn not installed")
+    def test_single_class_folds_keep_probability_errors_and_ap_conventions(self) -> None:
+        report = evaluate_multilabel(
+            np.array([[1, 0], [1, 0]]),
+            np.array([[0.5, 1], [0.0, 1]]),
+            target_codes=("flash", "tunnel"),
+        )
+        self.assertEqual(report["macro_pr_auc"], 1.0)
+        self.assertEqual(report["macro_recall"], 0.5)
+        self.assertAlmostEqual(report["macro_f1"], 2 / 3)
+        self.assertIsNone(report["per_code"]["tunnel"]["pr_auc"])
+        self.assertEqual(report["per_code"]["tunnel"]["brier_all"], 1.0)
+        self.assertEqual(report["macro_brier_all"], 3.25 / 4)
+
 
 if __name__ == "__main__":
     unittest.main()

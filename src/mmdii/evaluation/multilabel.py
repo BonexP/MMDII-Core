@@ -57,6 +57,7 @@ def evaluate_multilabel(
     ranking = scores if ranking_scores is None else np.asarray(ranking_scores, dtype=np.float64)
     if (
         values.ndim != 2
+        or values.shape[0] == 0
         or scores.shape != values.shape
         or ranking.shape != values.shape
         or values.shape[1] != len(labels)
@@ -81,11 +82,13 @@ def evaluate_multilabel(
 
     per_code: dict[str, dict[str, float | int | None]] = {}
     valid = []
+    # Keep positive-supported Brier for compatibility with prior fold reports.
     brier = []
+    brier_all = np.mean(np.square(scores - values), axis=0)
     for position, code in enumerate(labels):
         binary_truth = values[:, position].astype(np.int64)
         positive_count = int(binary_truth.sum())
-        code_brier = float(np.mean(np.square(scores[:, position] - binary_truth)))
+        code_brier = float(brier_all[position])
         if positive_count == 0:
             per_code[code] = {
                 "pr_auc": None,
@@ -93,6 +96,7 @@ def evaluate_multilabel(
                 "f1": None,
                 "valid_positive_count": 0,
                 "brier": None,
+                "brier_all": code_brier,
             }
             continue
         brier.append(code_brier)
@@ -103,6 +107,7 @@ def evaluate_multilabel(
             "f1": float(f1_score(binary_truth, predicted, zero_division=0)),
             "valid_positive_count": positive_count,
             "brier": code_brier,
+            "brier_all": code_brier,
         }
         per_code[code] = metrics
         valid.append(metrics)
@@ -119,5 +124,6 @@ def evaluate_multilabel(
             float(np.mean([metric["f1"] for metric in valid])) if valid else None
         ),
         "macro_brier": float(np.mean(brier)) if brier else None,
+        "macro_brier_all": float(np.mean(brier_all)),
         "threshold": float(threshold),
     }
