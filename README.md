@@ -394,3 +394,22 @@ undefined AP and remains null; it is omitted only from the corresponding
 defined-value mean, never replaced with zero. The three seeds share folds and
 are not independent dataset replications; pooled AP combines fold-specific
 models and should be read together with fold-mean AP.
+
+### Repeated photograph partitions (v0.3.5)
+
+See the [A100 training and result transfer guide](docs/repeated-image-group-v0-3-5.zh.md).
+The frozen 20 five-fold and 20 three-fold partitions use the same 101 welds.
+Each of the two v0.3.4 force-only models runs with seeds 7, 17 and 27 on every
+partition. The suite checks four smoke runs, then runs 240 full cross-validations.
+
+```bash
+OUT=outputs/repeated-image-group-v0-3-5
+bash scripts/run_repeated_image_group_suite.sh "$RELEASE" "$OUT" --dry-run
+CUDA_VISIBLE_DEVICES=0 bash scripts/run_repeated_image_group_suite.sh "$RELEASE" "$OUT"
+cat "$OUT/status.json"
+```
+
+Resume with the same command and output path. After completion, append
+`--validate-only` to the launch command to verify all 960 outer folds. Results
+are paired within partition and seed. The original fixed five-fold comparison
+is reported separately.

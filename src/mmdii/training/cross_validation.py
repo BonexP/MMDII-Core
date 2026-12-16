@@ -41,6 +41,7 @@ from mmdii.models.statistical import (
     fit_predict_rbf_svm_ovr,
     statistical_feature_names,
 )
+from mmdii.training.repeated_groups import RepeatedGroupIndex
 from mmdii.training.strategy import (
     AugmentationConfig,
     RawWindowAugmenter,
@@ -1605,7 +1606,12 @@ def _seed_everything(seed: int, torch: Any) -> None:
             torch.cuda.manual_seed_all(seed)
 
 
-def _validate_config(config: ExperimentConfig) -> None:
+def validate_experiment_config(config: ExperimentConfig) -> None:
+    """Validate effective settings after applying the repeated photo protocol."""
+    _validate_config(config, repeated_groups=True)
+
+
+def _validate_config(config: ExperimentConfig, *, repeated_groups: bool = False) -> None:
     if config.mode not in {
         "statistical",
         "random_forest",
@@ -1623,8 +1629,11 @@ def _validate_config(config: ExperimentConfig) -> None:
         raise ValueError("Invalid aggregator.")
     if not config.target_codes or len(config.target_codes) != len(set(config.target_codes)):
         raise ValueError("target_codes must be non-empty and unique.")
-    if config.fold_count != 5 or config.epochs < 1 or config.batch_size < 1:
-        raise ValueError("fold_count must be 5 and epochs/batch_size positive.")
+    three_fold = repeated_groups and config.fold_scheme == "image_group" and config.fold_count == 3
+    if config.fold_count != 5 and not three_fold:
+        raise ValueError("fold_count must be 5 except for repeated three-fold image groups.")
+    if config.epochs < 1 or config.batch_size < 1:
+        raise ValueError("epochs and batch_size must be positive.")
     if config.fold_scheme not in {"weld_independent", "image_group"}:
         raise ValueError("fold_scheme must be weld_independent or image_group.")
     if config.optimizer not in {"adamw", "adam"}:
@@ -1689,8 +1698,10 @@ def _validate_config(config: ExperimentConfig) -> None:
         raise ValueError("second_stage.feature_source must be stats, embedding or both.")
     if config.second_stage.representation_mode not in {"window_mil", "full_signal"}:
         raise ValueError("second_stage.representation_mode must be window_mil or full_signal.")
-    if not 2 <= config.second_stage.inner_folds <= config.fold_count - 1:
-        raise ValueError("second_stage.inner_folds must be between 2 and fold_count - 1.")
+    # The fixed five-fold config carries an unused inner_folds=4 in single-stage runs.
+    if not three_fold or config.mode == "second_stage" or config.second_stage.enabled:
+        if not 2 <= config.second_stage.inner_folds <= config.fold_count - 1:
+            raise ValueError("second_stage.inner_folds must be between 2 and fold_count - 1.")
     if config.second_stage.encoder_epochs < 0:
         raise ValueError("second_stage.encoder_epochs must be non-negative.")
     if config.second_stage.embedding_projection not in {"none", "pca"}:
@@ -1763,6 +1774,12 @@ def _validate_config(config: ExperimentConfig) -> None:
 
 
 def _validate_index(index: DatasetIndex, config: ExperimentConfig) -> None:
+    if isinstance(index, RepeatedGroupIndex):
+        if config.fold_scheme != "image_group":
+            raise ValueError("Repeated photo partitions require fold_scheme=image_group.")
+        validate_experiment_config(config)
+    elif config.fold_count != 5:
+        raise ValueError("Three-fold runs require a validated repeated photo partition.")
     if index.target_codes != config.target_codes:
         raise ValueError("Dataset target codes do not match experiment configuration.")
     if {record.fold for record in index.records} != set(range(config.fold_count)):
