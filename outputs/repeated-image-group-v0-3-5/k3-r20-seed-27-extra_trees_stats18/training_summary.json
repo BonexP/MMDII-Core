@@ -1,0 +1,267 @@
+{
+  "aggregator": "mean",
+  "completed_fold_count": 3,
+  "fold_count": 3,
+  "fold_metrics": [
+    {
+      "bootstrap": false,
+      "effective_bootstrap": false,
+      "feature_blocks": {
+        "duration": {
+          "definition": "time[-1] - time[0] in seconds; acquisition duration, not a process setting.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "interval3": {
+          "definition": "Three equal elapsed-time segments per record; per channel and segment, arithmetic mean and population standard deviation.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "process": {
+          "definition": "depth_start, depth_end-depth_start, rpm, welding_speed from samples.csv.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "whole_record": {
+          "enabled": true,
+          "feature_count": 18,
+          "feature_set": "stats18"
+        }
+      },
+      "feature_count": 18,
+      "feature_names": [
+        "af_mean",
+        "af_std",
+        "af_rms",
+        "af_minimum",
+        "af_maximum",
+        "af_peak_to_peak",
+        "sf_mean",
+        "sf_std",
+        "sf_rms",
+        "sf_minimum",
+        "sf_maximum",
+        "sf_peak_to_peak",
+        "axialf_mean",
+        "axialf_std",
+        "axialf_rms",
+        "axialf_minimum",
+        "axialf_maximum",
+        "axialf_peak_to_peak"
+      ],
+      "feature_set": "stats18",
+      "fold": 0,
+      "macro_brier": 0.09851672640382318,
+      "macro_brier_all": 0.09851672640382318,
+      "macro_f1": 0.8001253132832081,
+      "macro_pr_auc": 0.7858858625047644,
+      "macro_recall": 0.8376068376068376,
+      "model_family": "extra_trees",
+      "per_code": {
+        "blur": {
+          "brier": 0.08497741935483871,
+          "brier_all": 0.08497741935483871,
+          "f1": 0.9166666666666666,
+          "pr_auc": 0.9377622377622374,
+          "recall": 0.8461538461538461,
+          "valid_positive_count": 13
+        },
+        "flash": {
+          "brier": 0.1436279569892473,
+          "brier_all": 0.1436279569892473,
+          "f1": 0.9122807017543859,
+          "pr_auc": 0.9421175719742783,
+          "recall": 1.0,
+          "valid_positive_count": 26
+        },
+        "tunnel": {
+          "brier": 0.0669448028673835,
+          "brier_all": 0.0669448028673835,
+          "f1": 0.5714285714285714,
+          "pr_auc": 0.4777777777777778,
+          "recall": 0.6666666666666666,
+          "valid_positive_count": 3
+        }
+      },
+      "threshold": 0.5,
+      "tree_learner": "extra_trees",
+      "valid_code_count": 3
+    },
+    {
+      "bootstrap": false,
+      "effective_bootstrap": false,
+      "feature_blocks": {
+        "duration": {
+          "definition": "time[-1] - time[0] in seconds; acquisition duration, not a process setting.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "interval3": {
+          "definition": "Three equal elapsed-time segments per record; per channel and segment, arithmetic mean and population standard deviation.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "process": {
+          "definition": "depth_start, depth_end-depth_start, rpm, welding_speed from samples.csv.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "whole_record": {
+          "enabled": true,
+          "feature_count": 18,
+          "feature_set": "stats18"
+        }
+      },
+      "feature_count": 18,
+      "feature_names": [
+        "af_mean",
+        "af_std",
+        "af_rms",
+        "af_minimum",
+        "af_maximum",
+        "af_peak_to_peak",
+        "sf_mean",
+        "sf_std",
+        "sf_rms",
+        "sf_minimum",
+        "sf_maximum",
+        "sf_peak_to_peak",
+        "axialf_mean",
+        "axialf_std",
+        "axialf_rms",
+        "axialf_minimum",
+        "axialf_maximum",
+        "axialf_peak_to_peak"
+      ],
+      "feature_set": "stats18",
+      "fold": 1,
+      "macro_brier": 0.0935001058201058,
+      "macro_brier_all": 0.0935001058201058,
+      "macro_f1": 0.7401960784313726,
+      "macro_pr_auc": 0.865799419939734,
+      "macro_recall": 0.7380952380952381,
+      "model_family": "extra_trees",
+      "per_code": {
+        "blur": {
+          "brier": 0.17192190476190472,
+          "brier_all": 0.17192190476190472,
+          "f1": 0.75,
+          "pr_auc": 0.8518593624420694,
+          "recall": 0.7142857142857143,
+          "valid_positive_count": 21
+        },
+        "flash": {
+          "brier": 0.051459682539682534,
+          "brier_all": 0.051459682539682534,
+          "f1": 0.9705882352941176,
+          "pr_auc": 0.9955388973771326,
+          "recall": 1.0,
+          "valid_positive_count": 33
+        },
+        "tunnel": {
+          "brier": 0.057118730158730154,
+          "brier_all": 0.057118730158730154,
+          "f1": 0.5,
+          "pr_auc": 0.75,
+          "recall": 0.5,
+          "valid_positive_count": 4
+        }
+      },
+      "threshold": 0.5,
+      "tree_learner": "extra_trees",
+      "valid_code_count": 3
+    },
+    {
+      "bootstrap": false,
+      "effective_bootstrap": false,
+      "feature_blocks": {
+        "duration": {
+          "definition": "time[-1] - time[0] in seconds; acquisition duration, not a process setting.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "interval3": {
+          "definition": "Three equal elapsed-time segments per record; per channel and segment, arithmetic mean and population standard deviation.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "process": {
+          "definition": "depth_start, depth_end-depth_start, rpm, welding_speed from samples.csv.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "whole_record": {
+          "enabled": true,
+          "feature_count": 18,
+          "feature_set": "stats18"
+        }
+      },
+      "feature_count": 18,
+      "feature_names": [
+        "af_mean",
+        "af_std",
+        "af_rms",
+        "af_minimum",
+        "af_maximum",
+        "af_peak_to_peak",
+        "sf_mean",
+        "sf_std",
+        "sf_rms",
+        "sf_minimum",
+        "sf_maximum",
+        "sf_peak_to_peak",
+        "axialf_mean",
+        "axialf_std",
+        "axialf_rms",
+        "axialf_minimum",
+        "axialf_maximum",
+        "axialf_peak_to_peak"
+      ],
+      "feature_set": "stats18",
+      "fold": 2,
+      "macro_brier": 0.10270201058201057,
+      "macro_brier_all": 0.10270201058201057,
+      "macro_f1": 0.5715914272685819,
+      "macro_pr_auc": 0.652983328132572,
+      "macro_recall": 0.6140350877192983,
+      "model_family": "extra_trees",
+      "per_code": {
+        "blur": {
+          "brier": 0.18147619047619049,
+          "brier_all": 0.18147619047619049,
+          "f1": 0.7441860465116279,
+          "pr_auc": 0.8277185879678955,
+          "recall": 0.8421052631578947,
+          "valid_positive_count": 19
+        },
+        "flash": {
+          "brier": 0.04094888888888889,
+          "brier_all": 0.04094888888888889,
+          "f1": 0.9705882352941176,
+          "pr_auc": 0.9981904607573057,
+          "recall": 1.0,
+          "valid_positive_count": 33
+        },
+        "tunnel": {
+          "brier": 0.08568095238095237,
+          "brier_all": 0.08568095238095237,
+          "f1": 0.0,
+          "pr_auc": 0.13304093567251463,
+          "recall": 0.0,
+          "valid_positive_count": 3
+        }
+      },
+      "threshold": 0.5,
+      "tree_learner": "extra_trees",
+      "valid_code_count": 3
+    }
+  ],
+  "fold_scheme": "image_group",
+  "mode": "random_forest",
+  "run_folds": [
+    0,
+    1,
+    2
+  ],
+  "sample_count": 101
+}

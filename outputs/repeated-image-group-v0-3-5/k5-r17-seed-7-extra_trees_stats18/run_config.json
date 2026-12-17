@@ -1,0 +1,148 @@
+{
+  "aggregator": "mean",
+  "artifacts_sha256": "6f750575d4674918d1cb596c0d84a3bea00ec2bb4bf2c6dd4fb2fd113a9003d9",
+  "augmentation": {
+    "amplitude_scale": 0.05,
+    "enabled": false,
+    "max_time_masks": 1,
+    "noise_std": 0.01,
+    "time_mask_ratio": 0.1
+  },
+  "base_sha256": "445de42c9135992f50e8e7959b0b5c01c0ebdcf0016d018eaa133534422af91a",
+  "batch_size": 4,
+  "config_path": "/home/user/PROJECT/MMDII/MMDII-Core/configs/tree_interval_v0_3_3.toml",
+  "device": "cpu",
+  "early_stopping_min_delta": 0.0,
+  "early_stopping_patience": 0,
+  "epochs": 20,
+  "fold_count": 5,
+  "fold_scheme": "image_group",
+  "full_signal_samples": 4096,
+  "gpu_cache_gib": 4.0,
+  "gradient_clip_norm": 0.0,
+  "learning_rate": 0.001,
+  "mode": "random_forest",
+  "model": {
+    "attention_dim": 64,
+    "block_count": 2,
+    "dropout": 0.1,
+    "embedding_dim": 64,
+    "encoder_chunk_size": 32,
+    "hidden_channels": 32,
+    "kernel_size": 31,
+    "top_k": 3
+  },
+  "optimizer": "adamw",
+  "output_directory": "/home/user/PROJECT/MMDII/MMDII-Core/outputs/repeated-image-group-v0-3-5/k5-r17-seed-7-extra_trees_stats18",
+  "pipeline_backend": "cpu",
+  "preprocess_cache_directory": null,
+  "release_directory": "/home/user/PROJECT/MMDII/data/dataset/mmdii-v0-2/releases/weld-independent-v0-2-1-r2",
+  "repeat": 17,
+  "representation": {
+    "cwt_frequency_bins": 48,
+    "cwt_max_frequency_hz": null,
+    "cwt_min_frequency_hz": 30.0,
+    "cwt_wavelet": "morl",
+    "dwt_level": 5,
+    "dwt_wavelet": "db4",
+    "encoder": "modern_tcn",
+    "fusion": "none",
+    "name": "raw",
+    "normalization": "per_channel_zscore",
+    "output_time_bins": 256,
+    "stft_hop_length": null,
+    "stft_n_fft": null
+  },
+  "representation_parameters": {},
+  "run_folds": [],
+  "second_stage": {
+    "embedding_components": 8,
+    "embedding_projection": "none",
+    "enabled": false,
+    "encoder_epochs": 0,
+    "feature_source": "stats",
+    "inner_folds": 4,
+    "representation_mode": "window_mil"
+  },
+  "seed": 7,
+  "smoke": false,
+  "split_sha256": "821ce974988e6cf92f8709bfc3067822529b01d4eee772e90666e08f00bf7326",
+  "stride_seconds": 1.0,
+  "study_model": "extra_trees_stats18",
+  "target_codes": [
+    "flash",
+    "blur",
+    "tunnel"
+  ],
+  "target_fs": 5400.0,
+  "training": {
+    "amp": false,
+    "gradient_clip_norm": 0.0,
+    "scheduler": "none",
+    "warmup_epochs": 0
+  },
+  "training_sha256": "80e2cc2a5e7475e1eb52d0fb418f4ac44ebe502ba123b554d3b04d8d8a8c85c1",
+  "tree": {
+    "bootstrap": false,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "duration_feature": false,
+    "effective_bootstrap": false,
+    "feature_set": "stats18",
+    "interval_features": false,
+    "learner": "extra_trees",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "n_estimators": 300,
+    "process_features": false,
+    "statistical_features": {
+      "blocks": {
+        "duration": {
+          "definition": "time[-1] - time[0] in seconds; acquisition duration, not a process setting.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "interval3": {
+          "definition": "Three equal elapsed-time segments per record; per channel and segment, arithmetic mean and population standard deviation.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "process": {
+          "definition": "depth_start, depth_end-depth_start, rpm, welding_speed from samples.csv.",
+          "enabled": false,
+          "feature_count": 0
+        },
+        "whole_record": {
+          "enabled": true,
+          "feature_count": 18,
+          "feature_set": "stats18"
+        }
+      },
+      "feature_count": 18,
+      "feature_names": [
+        "af_mean",
+        "af_std",
+        "af_rms",
+        "af_minimum",
+        "af_maximum",
+        "af_peak_to_peak",
+        "sf_mean",
+        "sf_std",
+        "sf_rms",
+        "sf_minimum",
+        "sf_maximum",
+        "sf_peak_to_peak",
+        "axialf_mean",
+        "axialf_std",
+        "axialf_rms",
+        "axialf_minimum",
+        "axialf_maximum",
+        "axialf_peak_to_peak"
+      ]
+    },
+    "tune": false
+  },
+  "weight_decay": 0.0001,
+  "window_seconds": 2.0
+}

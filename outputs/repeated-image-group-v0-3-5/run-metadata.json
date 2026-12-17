@@ -1,0 +1,44 @@
+{
+  "artifacts_sha256": "6f750575d4674918d1cb596c0d84a3bea00ec2bb4bf2c6dd4fb2fd113a9003d9",
+  "commit": "a417c24b8174a93eb7246311c0141051f1a3e65d",
+  "configs_sha256": {
+    "time_frequency_v0_3_1_pure_deep.toml": "423107bf6f4dfdbb28260b5635b5d0e98831640a348541633017e1841f8c4223",
+    "tree_interval_v0_3_3.toml": "445de42c9135992f50e8e7959b0b5c01c0ebdcf0016d018eaa133534422af91a"
+  },
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "cuda": "12.1",
+    "devices": [
+      "NVIDIA A100-PCIE-40GB"
+    ],
+    "executable": "/home/user/PROJECT/MMDII/MMDII-Core/.venv/bin/python",
+    "packages": {
+      "numpy": "2.4.6",
+      "pywt": "1.8.0",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.0",
+      "torch": "2.5.1+cu121"
+    },
+    "platform": "Linux-3.10.0-957.el7.x86_64-x86_64-with-glibc2.31",
+    "python": "3.11.15 (main, Aug  7 2026, 02:25:55) [Clang 22.1.3 ]"
+  },
+  "manifest_sha256": "80bbcdfc8ea0fadb7e9a7461480e9ed82bbc2c29dc32653b00f9d3c489e523e9",
+  "models": [
+    "extra_trees_stats18",
+    "raw_dwt_convnext2d_lite_mean"
+  ],
+  "outer_folds": 960,
+  "partition_count": 40,
+  "release": "/home/user/PROJECT/MMDII/data/dataset/mmdii-v0-2/releases/weld-independent-v0-2-1-r2",
+  "runs": 240,
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "source_changes": "M configs/moderntcn_mil_v0_1.toml\n M configs/moderntcn_mil_weld_independent_deep_v0_2_1.toml\n M configs/moderntcn_mil_weld_independent_v0_2_1.toml",
+  "split_file": "repeated_image_group_v0_3_5.csv",
+  "split_sha256": "821ce974988e6cf92f8709bfc3067822529b01d4eee772e90666e08f00bf7326",
+  "started_at": "2026-12-16T08:49:52+00:00",
+  "training_sha256": "80e2cc2a5e7475e1eb52d0fb418f4ac44ebe502ba123b554d3b04d8d8a8c85c1"
+}
